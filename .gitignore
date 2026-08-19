@@ -1,0 +1,69 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Dependencies
+/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+/coverage
+*.lcov
+
+# Misc
+.angular/
+.sass-cache/
+connect.lock
+libpeerconnection.log
+npm-debug.log
+testem.log
+typings/
+yarn-error.log
+
+# e2e
+/e2e/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+
+# Build artifacts
+*.js.map
+*.d.ts
+*.js
+
+# AOT compiled files
+.aot

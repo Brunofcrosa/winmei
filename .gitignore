@@ -1,69 +1,35 @@
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
-
-# Dependencies
-/node_modules
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Coverage
-/coverage
-*.lcov
-
-# Misc
-.angular/
-.sass-cache/
-connect.lock
-libpeerconnection.log
-npm-debug.log
-testem.log
-typings/
-yarn-error.log
-
-# e2e
-/e2e/node_modules/
-
-# Environment files
+HELP.md
+target/
 .env
-.env.local
-.env.*.local
+/tmp/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
-# Temporary files
-tmp/
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
 
-# Build artifacts
-*.js.map
-*.d.ts
-*.js
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
 
-# AOT compiled files
-.aot
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

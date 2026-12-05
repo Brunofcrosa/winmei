@@ -1,0 +1,45 @@
+erDiagram
+    FUNCIONARIOS ||--o{ PROJETOS_FUNCIONARIOS : participa
+    PROJETOS ||--o{ PROJETOS_FUNCIONARIOS : possui
+
+    FUNCIONARIOS {
+        bigint id PK
+        uuid uuid UK
+        varchar nome
+        varchar cargo
+        varchar email UK
+        text biografia
+        varchar foto_url
+        varchar linkedin_url
+        boolean ativo
+    }
+
+    PROJETOS {
+        bigint id PK
+        uuid uuid UK
+        varchar nome
+        text descricao
+        varchar tecnologias
+        varchar url_repositorio
+        varchar url_demonstracao
+        varchar imagem_url
+        boolean destaque
+        boolean ativo
+    }
+
+    PROJETOS_FUNCIONARIOS {
+        bigint projeto_id PK,FK
+        bigint funcionario_id PK,FK
+    }
+
+    NOTICIAS {
+        bigint id PK
+        uuid uuid UK
+        varchar titulo
+        varchar resumo
+        text conteudo
+        varchar autor
+        varchar imagem_url
+        date data_publicacao
+        boolean publicada
+    }

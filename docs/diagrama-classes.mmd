@@ -1,0 +1,43 @@
+classDiagram
+    direction LR
+
+    class Funcionario {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String cargo
+        -String email
+        -String biografia
+        -String fotoUrl
+        -String linkedinUrl
+        -boolean ativo
+        -List~Projeto~ projetos
+    }
+
+    class Projeto {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String descricao
+        -String tecnologias
+        -String urlRepositorio
+        -String urlDemonstracao
+        -String imagemUrl
+        -boolean destaque
+        -boolean ativo
+        -List~Funcionario~ funcionarios
+    }
+
+    class Noticia {
+        -Long id
+        -UUID uuid
+        -String titulo
+        -String resumo
+        -String conteudo
+        -String autor
+        -String imagemUrl
+        -LocalDate dataPublicacao
+        -boolean publicada
+    }
+
+    Funcionario "0..*" -- "0..*" Projeto : equipe

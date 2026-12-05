@@ -72,13 +72,13 @@ class WinmeiSecurityIntegrationTests {
         int funcionarioInativoId = JsonPath.read(inativo, "$.id");
         String noticia = mvc.perform(post("/noticia").header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"titulo\":\"Rascunho\",\"resumo\":\"Ainda n�o publicado\",\"conteudo\":\"Texto\",\"autor\":\"Equipe\",\"dataPublicacao\":\"2026-12-03\"}"))
+                        .content("{\"titulo\":\"Rascunho\",\"resumo\":\"Ainda não publicado\",\"conteudo\":\"Texto\",\"autor\":\"Equipe\",\"dataPublicacao\":\"2026-12-03\"}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         int noticiaId = JsonPath.read(noticia, "$.id");
         String noticiaUuid = JsonPath.read(noticia, "$.uuid");
         String projeto = mvc.perform(post("/projeto").header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"nome\":\"Oculto\",\"descricao\":\"Projeto em prepara��o\",\"ativo\":false}"))
+                        .content("{\"nome\":\"Oculto\",\"descricao\":\"Projeto em preparação\",\"ativo\":false}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         int projetoId = JsonPath.read(projeto, "$.id");
         mvc.perform(get("/funcionario/{id}", funcionarioInativoId)).andExpect(status().isNotFound());
@@ -95,14 +95,14 @@ class WinmeiSecurityIntegrationTests {
         mvc.perform(get("/projeto/{id}", projetoId).header("Authorization", "Bearer " + token)).andExpect(status().isOk());
         String projetoPublico = mvc.perform(post("/projeto").header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"nome\":\"Portal\",\"descricao\":\"Projeto p�blico\",\"funcionarioIds\":[" + funcionarioInativoId + "]}"))
+                        .content("{\"nome\":\"Portal\",\"descricao\":\"Projeto público\",\"funcionarioIds\":[" + funcionarioInativoId + "]}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         int projetoPublicoId = JsonPath.read(projetoPublico, "$.id");
         mvc.perform(get("/projeto/{id}", projetoPublicoId))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.funcionarioIds").isEmpty());
         mvc.perform(get("/projeto/{id}", projetoPublicoId).header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.funcionarioIds[0]").value(funcionarioInativoId));
-        mvc.perform(post("/funcionario").header("Authorization", "Bearer inv�lido")
+        mvc.perform(post("/funcionario").header("Authorization", "Bearer inválido")
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isUnauthorized());
 

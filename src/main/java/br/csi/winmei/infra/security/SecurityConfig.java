@@ -47,7 +47,7 @@ public class SecurityConfig {
         return email -> usuarios.findByEmail(email)
                 .map(usuario -> User.withUsername(usuario.getEmail()).password(usuario.getSenha())
                         .roles(usuario.getPerfil()).build())
-                .orElseThrow(() -> new org.springframework.security.core.userdetails.UsernameNotFoundException("Usu�rio n�o encontrado"));
+                .orElseThrow(() -> new org.springframework.security.core.userdetails.UsernameNotFoundException("Usuário não encontrado"));
     }
 
     @Bean

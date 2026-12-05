@@ -10,9 +10,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @OpenAPIDefinition(
         info = @Info(
-                title = "Winmei - API de Portf�lio",
+                title = "Winmei - API de Portfólio",
                 version = "1.0",
-                description = "API REST para gerenciar projetos, funcion�rios e not�cias da Winmei",
+                description = "API REST para gerenciar projetos, funcionários e notícias da Winmei",
                 contact = @Contact(name = "Winmei")
         )
 )

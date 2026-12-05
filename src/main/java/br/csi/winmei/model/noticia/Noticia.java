@@ -26,23 +26,23 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Not�cia publicada no site da empresa")
+@Schema(description = "Notícia publicada no site da empresa")
 public class Noticia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por ID", example = "1")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por ID", example = "1")
     private Long id;
 
     @Generated(event = EventType.INSERT)
     @Column(nullable = false, unique = true, insertable = false, updatable = false)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por UUID")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por UUID")
     private UUID uuid;
 
     @NotBlank
     @Size(max = 180)
     @Column(nullable = false, length = 180)
-    @Schema(example = "Winmei lan�a novo projeto")
+    @Schema(example = "Winmei lança novo projeto")
     private String titulo;
 
     @NotBlank

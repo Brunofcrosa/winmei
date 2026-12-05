@@ -137,7 +137,7 @@ class WinmeiApiIntegrationTests {
 
         mvc.perform(get("/projeto/abc"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("Par�metro inv�lido: id"));
+                .andExpect(jsonPath("$.detail").value("Parâmetro inválido: id"));
 
         mvc.perform(get("/funcionario/999999/projetos"))
                 .andExpect(status().isNotFound());
@@ -149,7 +149,7 @@ class WinmeiApiIntegrationTests {
                 .andExpect(jsonPath("$.campos.destaque").exists());
 
         mvc.perform(put("/projeto/1").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"nome\":\"Portal\",\"descricao\":\"Sem v�nculo informado\",\"ativo\":true,\"destaque\":false}"))
+                        .content("{\"nome\":\"Portal\",\"descricao\":\"Sem vínculo informado\",\"ativo\":true,\"destaque\":false}"))
                 .andExpect(status().isBadRequest());
 
         mvc.perform(post("/projeto").contentType(MediaType.APPLICATION_JSON)

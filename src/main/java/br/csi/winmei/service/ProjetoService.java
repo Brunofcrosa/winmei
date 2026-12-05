@@ -39,7 +39,7 @@ public class ProjetoService {
     public List<ProjetoResumoResposta> listarPorFuncionario(Long funcionarioId) {
         var funcionario = funcionarioRepository.findById(funcionarioId);
         if (funcionario.isEmpty() || (!Visibilidade.administrador() && !funcionario.get().isAtivo())) {
-            throw new RecursoNaoEncontradoException("Funcion�rio n�o encontrado");
+            throw new RecursoNaoEncontradoException("Funcionário não encontrado");
         }
         var projetos = repository.findByFuncionarioId(funcionarioId);
         return Visibilidade.administrador() ? projetos : projetos.stream().filter(ProjetoResumoResposta::ativo).toList();
@@ -48,13 +48,13 @@ public class ProjetoService {
     @Transactional(readOnly = true)
     public Projeto buscar(Long id) {
         return repository.findById(id).filter(p -> Visibilidade.administrador() || p.isAtivo())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
     }
 
     @Transactional(readOnly = true)
     public Projeto buscarUUID(String uuid) {
         return repository.findByUuid(converterUUID(uuid)).filter(p -> Visibilidade.administrador() || p.isAtivo())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
     }
 
     @Transactional
@@ -70,7 +70,7 @@ public class ProjetoService {
             throw new DadosInvalidosException("O ID do projeto deve ser informado");
         }
         Projeto projeto = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
         copiarDados(projeto, dados);
         return projeto;
     }
@@ -81,7 +81,7 @@ public class ProjetoService {
             throw new DadosInvalidosException("O UUID do projeto deve ser informado");
         }
         Projeto projeto = repository.findByUuid(uuid)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
         copiarDados(projeto, dados);
         return projeto;
     }
@@ -119,7 +119,7 @@ public class ProjetoService {
         }
         List<Funcionario> encontrados = funcionarioRepository.findAllById(ids);
         if (encontrados.size() != ids.size()) {
-            throw new RecursoNaoEncontradoException("Funcion�rio n�o encontrado");
+            throw new RecursoNaoEncontradoException("Funcionário não encontrado");
         }
         projeto.setFuncionarios(encontrados);
     }
@@ -127,14 +127,14 @@ public class ProjetoService {
     @Transactional
     public void excluir(Long id) {
         Projeto projeto = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
         repository.delete(projeto);
     }
 
     @Transactional
     public void excluirUUID(String uuid) {
         Projeto projeto = repository.findByUuid(converterUUID(uuid))
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Projeto não encontrado"));
         repository.delete(projeto);
     }
 
@@ -142,7 +142,7 @@ public class ProjetoService {
         try {
             return UUID.fromString(uuid);
         } catch (IllegalArgumentException exception) {
-            throw new DadosInvalidosException("UUID inv�lido");
+            throw new DadosInvalidosException("UUID inválido");
         }
     }
 }

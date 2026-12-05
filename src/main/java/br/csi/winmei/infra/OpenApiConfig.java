@@ -19,8 +19,8 @@ public class OpenApiConfig {
                         new SecurityRequirement()));
             }
             if (metodo.hasMethodAnnotation(io.swagger.v3.oas.annotations.security.SecurityRequirement.class)) {
-                operacao.getResponses().putIfAbsent("401", new ApiResponse().description("Token ausente ou inv�lido"));
-                operacao.getResponses().putIfAbsent("403", new ApiResponse().description("Sem permiss�o"));
+                operacao.getResponses().putIfAbsent("401", new ApiResponse().description("Token ausente ou inválido"));
+                operacao.getResponses().putIfAbsent("403", new ApiResponse().description("Sem permissão"));
             }
             return operacao;
         };

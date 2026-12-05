@@ -34,7 +34,7 @@ public class AutenticacaoController {
     @PostMapping("/auth/login")
     @Operation(summary = "Entrar com e-mail e senha")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Token gerado"),
-            @ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
             @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos")})
     public Token login(@Valid @RequestBody Login dados) {
         return new Token(tokens.gerar(usuarios.autenticar(dados.email(), dados.senha())), "Bearer");
@@ -44,10 +44,10 @@ public class AutenticacaoController {
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Cadastrar outro administrador")
     @ApiResponses({@ApiResponse(responseCode = "201", description = "Administrador cadastrado"),
-            @ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inv�lido"),
-            @ApiResponse(responseCode = "403", description = "Sem permiss�o"),
-            @ApiResponse(responseCode = "409", description = "E-mail j� cadastrado")})
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
+            @ApiResponse(responseCode = "403", description = "Sem permissão"),
+            @ApiResponse(responseCode = "409", description = "E-mail já cadastrado")})
     public ResponseEntity<UsuarioResposta> cadastrar(@Valid @RequestBody NovoUsuario dados) {
         var usuario = usuarios.cadastrar(dados.email(), dados.senha());
         return ResponseEntity.status(HttpStatus.CREATED)

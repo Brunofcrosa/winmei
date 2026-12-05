@@ -31,17 +31,17 @@ import br.csi.winmei.model.funcionario.Funcionario;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Projeto exibido no portf�lio da empresa")
+@Schema(description = "Projeto exibido no portfólio da empresa")
 public class Projeto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por ID", example = "1")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por ID", example = "1")
     private Long id;
 
     @Generated(event = EventType.INSERT)
     @Column(nullable = false, unique = true, insertable = false, updatable = false)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por UUID")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por UUID")
     private UUID uuid;
 
     @NotBlank
@@ -52,7 +52,7 @@ public class Projeto {
 
     @NotBlank
     @Column(nullable = false, columnDefinition = "TEXT")
-    @Schema(example = "Aplica��o web para gerenciamento de vendas e clientes.")
+    @Schema(example = "Aplicação web para gerenciamento de vendas e clientes.")
     private String descricao;
 
     @Size(max = 500)

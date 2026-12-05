@@ -15,7 +15,7 @@
     <artifactId>winmei</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>winmei</name>
-    <description>API REST para gerenciamento do portf�lio da Winmei</description>
+    <description>API REST para gerenciamento do portfólio da Winmei</description>
 
     <properties>
         <java.version>17</java.version>

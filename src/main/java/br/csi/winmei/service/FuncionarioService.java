@@ -29,13 +29,13 @@ public class FuncionarioService {
     @Transactional(readOnly = true)
     public Funcionario buscar(Long id) {
         return repository.findById(id).filter(f -> Visibilidade.administrador() || f.isAtivo())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
     }
 
     @Transactional(readOnly = true)
     public Funcionario buscarUUID(String uuid) {
         return repository.findByUuid(converterUUID(uuid)).filter(f -> Visibilidade.administrador() || f.isAtivo())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
     }
 
     @Transactional
@@ -49,10 +49,10 @@ public class FuncionarioService {
     @Transactional
     public Funcionario atualizar(Long id, FuncionarioDados dados) {
         if (id == null) {
-            throw new DadosInvalidosException("O ID do funcion�rio deve ser informado");
+            throw new DadosInvalidosException("O ID do funcionário deve ser informado");
         }
         Funcionario funcionario = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
         copiarDados(funcionario, dados);
         return funcionario;
     }
@@ -60,10 +60,10 @@ public class FuncionarioService {
     @Transactional
     public Funcionario atualizarUUID(UUID uuid, FuncionarioDados dados) {
         if (uuid == null) {
-            throw new DadosInvalidosException("O UUID do funcion�rio deve ser informado");
+            throw new DadosInvalidosException("O UUID do funcionário deve ser informado");
         }
         Funcionario funcionario = repository.findByUuid(uuid)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
         copiarDados(funcionario, dados);
         return funcionario;
     }
@@ -81,14 +81,14 @@ public class FuncionarioService {
     @Transactional
     public void excluir(Long id) {
         Funcionario funcionario = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
         repository.delete(funcionario);
     }
 
     @Transactional
     public void excluirUUID(String uuid) {
         Funcionario funcionario = repository.findByUuid(converterUUID(uuid))
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcion�rio n�o encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Funcionário não encontrado"));
         repository.delete(funcionario);
     }
 
@@ -96,7 +96,7 @@ public class FuncionarioService {
         try {
             return UUID.fromString(uuid);
         } catch (IllegalArgumentException exception) {
-            throw new DadosInvalidosException("UUID inv�lido");
+            throw new DadosInvalidosException("UUID inválido");
         }
     }
 }

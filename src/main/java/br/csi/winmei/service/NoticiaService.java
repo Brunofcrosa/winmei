@@ -29,13 +29,13 @@ public class NoticiaService {
     @Transactional(readOnly = true)
     public Noticia buscar(Long id) {
         return repository.findById(id).filter(n -> Visibilidade.administrador() || n.isPublicada())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
     }
 
     @Transactional(readOnly = true)
     public Noticia buscarUUID(String uuid) {
         return repository.findByUuid(converterUUID(uuid)).filter(n -> Visibilidade.administrador() || n.isPublicada())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
     }
 
     @Transactional
@@ -49,10 +49,10 @@ public class NoticiaService {
     @Transactional
     public Noticia atualizar(Long id, NoticiaDados dados) {
         if (id == null) {
-            throw new DadosInvalidosException("O ID da not�cia deve ser informado");
+            throw new DadosInvalidosException("O ID da notícia deve ser informado");
         }
         Noticia noticia = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
         copiarDados(noticia, dados);
         return noticia;
     }
@@ -60,10 +60,10 @@ public class NoticiaService {
     @Transactional
     public Noticia atualizarUUID(UUID uuid, NoticiaDados dados) {
         if (uuid == null) {
-            throw new DadosInvalidosException("O UUID da not�cia deve ser informado");
+            throw new DadosInvalidosException("O UUID da notícia deve ser informado");
         }
         Noticia noticia = repository.findByUuid(uuid)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
         copiarDados(noticia, dados);
         return noticia;
     }
@@ -81,14 +81,14 @@ public class NoticiaService {
     @Transactional
     public void excluir(Long id) {
         Noticia noticia = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
         repository.delete(noticia);
     }
 
     @Transactional
     public void excluirUUID(String uuid) {
         Noticia noticia = repository.findByUuid(converterUUID(uuid))
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Not�cia n�o encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Notícia não encontrada"));
         repository.delete(noticia);
     }
 
@@ -96,7 +96,7 @@ public class NoticiaService {
         try {
             return UUID.fromString(uuid);
         } catch (IllegalArgumentException exception) {
-            throw new DadosInvalidosException("UUID inv�lido");
+            throw new DadosInvalidosException("UUID inválido");
         }
     }
 }

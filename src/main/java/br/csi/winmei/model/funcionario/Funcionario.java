@@ -27,17 +27,17 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Funcion�rio apresentado no portf�lio da empresa")
+@Schema(description = "Funcionário apresentado no portfólio da empresa")
 public class Funcionario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por ID", example = "1")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por ID", example = "1")
     private Long id;
 
     @Generated(event = EventType.INSERT)
     @Column(nullable = false, unique = true, insertable = false, updatable = false)
-    @Schema(description = "Gerado no cadastro e obrigat�rio na atualiza��o por UUID")
+    @Schema(description = "Gerado no cadastro e obrigatório na atualização por UUID")
     private UUID uuid;
 
     @NotBlank

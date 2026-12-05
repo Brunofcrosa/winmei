@@ -19,7 +19,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/noticia")
-@Tag(name = "Not�cias", description = "CRUD das not�cias do site")
+@Tag(name = "Notícias", description = "CRUD das notícias do site")
 public class NoticiaController {
     private final NoticiaService service;
 
@@ -28,29 +28,29 @@ public class NoticiaController {
     }
 
     @GetMapping({"", "/listar"})
-    @Operation(summary = "Listar not�cias", description = "Sem token, retorna apenas as publicadas. O administrador v� os rascunhos.")
+    @Operation(summary = "Listar notícias", description = "Sem token, retorna apenas as publicadas. O administrador vê os rascunhos.")
     public List<NoticiaResposta> listar() {
         return service.listar().stream().map(NoticiaResposta::from).toList();
     }
 
     @GetMapping("/{id}")
-    @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")
+    @ApiResponse(responseCode = "404", description = "Notícia não encontrada")
     public NoticiaResposta buscar(@PathVariable Long id) {
         return NoticiaResposta.from(service.buscar(id));
     }
 
     @GetMapping("/uuid/{uuid}")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "UUID inv�lido"),
-            @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "UUID inválido"),
+            @ApiResponse(responseCode = "404", description = "Notícia não encontrada")})
     public NoticiaResposta buscarUUID(@PathVariable String uuid) {
         return NoticiaResposta.from(service.buscarUUID(uuid));
     }
 
     @PostMapping
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "201", description = "Not�cia cadastrada"),
-            @ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inv�lido")})
+    @ApiResponses({@ApiResponse(responseCode = "201", description = "Notícia cadastrada"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido")})
     public ResponseEntity<NoticiaResposta> salvar(@Valid @RequestBody NoticiaDados dados) {
         var salvo = service.salvar(dados);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -59,24 +59,24 @@ public class NoticiaController {
 
     @PutMapping("/{id}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
-            @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "404", description = "Notícia não encontrada")})
     public ResponseEntity<NoticiaResposta> atualizar(@PathVariable Long id, @Validated(Atualizacao.class) @RequestBody NoticiaDados dados) {
         return ResponseEntity.ok().body(NoticiaResposta.from(service.atualizar(id, dados)));
     }
 
     @PutMapping("/uuid/{uuid}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados ou UUID inv�lidos"),
-            @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados ou UUID inválidos"),
+            @ApiResponse(responseCode = "404", description = "Notícia não encontrada")})
     public ResponseEntity<NoticiaResposta> atualizarUUID(@PathVariable UUID uuid, @Validated(Atualizacao.class) @RequestBody NoticiaDados dados) {
         return ResponseEntity.ok().body(NoticiaResposta.from(service.atualizarUUID(uuid, dados)));
     }
 
     @DeleteMapping("/{id}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "204", description = "Not�cia exclu�da"),
-            @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")})
+    @ApiResponses({@ApiResponse(responseCode = "204", description = "Notícia excluída"),
+            @ApiResponse(responseCode = "404", description = "Notícia não encontrada")})
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         service.excluir(id);
         return ResponseEntity.noContent().build();
@@ -84,9 +84,9 @@ public class NoticiaController {
 
     @DeleteMapping("/uuid/{uuid}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "204", description = "Not�cia exclu�da"),
-            @ApiResponse(responseCode = "400", description = "UUID inv�lido"),
-            @ApiResponse(responseCode = "404", description = "Not�cia n�o encontrada")})
+    @ApiResponses({@ApiResponse(responseCode = "204", description = "Notícia excluída"),
+            @ApiResponse(responseCode = "400", description = "UUID inválido"),
+            @ApiResponse(responseCode = "404", description = "Notícia não encontrada")})
     public ResponseEntity<Void> excluirUUID(@PathVariable String uuid) {
         service.excluirUUID(uuid);
         return ResponseEntity.noContent().build();

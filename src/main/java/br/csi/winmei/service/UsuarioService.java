@@ -27,7 +27,7 @@ public class UsuarioService {
     public Usuario cadastrar(String email, String senha) {
         String normalizado = email.trim().toLowerCase(java.util.Locale.ROOT);
         if (repository.existsByEmail(normalizado)) {
-            throw new ConflitoException("E-mail j� cadastrado");
+            throw new ConflitoException("E-mail já cadastrado");
         }
         var usuario = new Usuario();
         usuario.setEmail(normalizado);

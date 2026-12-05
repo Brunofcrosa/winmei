@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/funcionario")
-@Tag(name = "Funcion�rios", description = "CRUD dos funcion�rios da empresa")
+@Tag(name = "Funcionários", description = "CRUD dos funcionários da empresa")
 public class FuncionarioController {
     private final FuncionarioService service;
     private final ProjetoService projetoService;
@@ -32,37 +32,37 @@ public class FuncionarioController {
     }
 
     @GetMapping({"", "/listar"})
-    @Operation(summary = "Listar funcion�rios", description = "Sem token, retorna apenas os ativos. O administrador v� todos.")
+    @Operation(summary = "Listar funcionários", description = "Sem token, retorna apenas os ativos. O administrador vê todos.")
     public List<FuncionarioResposta> listar() {
         return service.listar().stream().map(FuncionarioResposta::from).toList();
     }
 
     @GetMapping("/{id}")
-    @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado")
+    @ApiResponse(responseCode = "404", description = "Funcionário não encontrado")
     public FuncionarioResposta buscar(@PathVariable Long id) {
         return FuncionarioResposta.from(service.buscar(id));
     }
 
     @GetMapping("/{id}/projetos")
-    @Operation(summary = "Listar projetos de um funcion�rio", description = "Sem token, retorna apenas projetos ativos de um funcion�rio ativo.")
-    @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado")
+    @Operation(summary = "Listar projetos de um funcionário", description = "Sem token, retorna apenas projetos ativos de um funcionário ativo.")
+    @ApiResponse(responseCode = "404", description = "Funcionário não encontrado")
     public List<ProjetoResumoResposta> listarProjetos(@PathVariable Long id) {
         return projetoService.listarPorFuncionario(id);
     }
 
     @GetMapping("/uuid/{uuid}")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "UUID inv�lido"),
-            @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "UUID inválido"),
+            @ApiResponse(responseCode = "404", description = "Funcionário não encontrado")})
     public FuncionarioResposta buscarUUID(@PathVariable String uuid) {
         return FuncionarioResposta.from(service.buscarUUID(uuid));
     }
 
     @PostMapping
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "201", description = "Funcion�rio cadastrado"),
-            @ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inv�lido"),
-            @ApiResponse(responseCode = "409", description = "E-mail j� cadastrado")})
+    @ApiResponses({@ApiResponse(responseCode = "201", description = "Funcionário cadastrado"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
+            @ApiResponse(responseCode = "409", description = "E-mail já cadastrado")})
     public ResponseEntity<FuncionarioResposta> salvar(@Valid @RequestBody FuncionarioDados dados) {
         var salvo = service.salvar(dados);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -71,25 +71,25 @@ public class FuncionarioController {
 
     @PutMapping("/{id}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados inv�lidos"),
-            @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "404", description = "Funcionário não encontrado")})
     public ResponseEntity<FuncionarioResposta> atualizar(@PathVariable Long id, @Validated(Atualizacao.class) @RequestBody FuncionarioDados dados) {
         return ResponseEntity.ok().body(FuncionarioResposta.from(service.atualizar(id, dados)));
     }
 
     @PutMapping("/uuid/{uuid}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados ou UUID inv�lidos"),
-            @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado")})
+    @ApiResponses({@ApiResponse(responseCode = "400", description = "Dados ou UUID inválidos"),
+            @ApiResponse(responseCode = "404", description = "Funcionário não encontrado")})
     public ResponseEntity<FuncionarioResposta> atualizarUUID(@PathVariable UUID uuid, @Validated(Atualizacao.class) @RequestBody FuncionarioDados dados) {
         return ResponseEntity.ok().body(FuncionarioResposta.from(service.atualizarUUID(uuid, dados)));
     }
 
     @DeleteMapping("/{id}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "204", description = "Funcion�rio exclu�do"),
-            @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado"),
-            @ApiResponse(responseCode = "409", description = "Funcion�rio vinculado a projeto")})
+    @ApiResponses({@ApiResponse(responseCode = "204", description = "Funcionário excluído"),
+            @ApiResponse(responseCode = "404", description = "Funcionário não encontrado"),
+            @ApiResponse(responseCode = "409", description = "Funcionário vinculado a projeto")})
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         service.excluir(id);
         return ResponseEntity.noContent().build();
@@ -97,10 +97,10 @@ public class FuncionarioController {
 
     @DeleteMapping("/uuid/{uuid}")
     @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses({@ApiResponse(responseCode = "204", description = "Funcion�rio exclu�do"),
-            @ApiResponse(responseCode = "400", description = "UUID inv�lido"),
-            @ApiResponse(responseCode = "404", description = "Funcion�rio n�o encontrado"),
-            @ApiResponse(responseCode = "409", description = "Funcion�rio vinculado a projeto")})
+    @ApiResponses({@ApiResponse(responseCode = "204", description = "Funcionário excluído"),
+            @ApiResponse(responseCode = "400", description = "UUID inválido"),
+            @ApiResponse(responseCode = "404", description = "Funcionário não encontrado"),
+            @ApiResponse(responseCode = "409", description = "Funcionário vinculado a projeto")})
     public ResponseEntity<Void> excluirUUID(@PathVariable String uuid) {
         service.excluirUUID(uuid);
         return ResponseEntity.noContent().build();

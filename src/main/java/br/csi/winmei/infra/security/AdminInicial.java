@@ -27,7 +27,7 @@ public class AdminInicial implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         if (usuarios.count() == 0) {
             if (email.isBlank() || senha.length() < 12) {
-                throw new IllegalStateException("Defina ADMIN_EMAIL e ADMIN_PASSWORD (m�nimo de 12 caracteres) para criar o primeiro usu�rio");
+                throw new IllegalStateException("Defina ADMIN_EMAIL e ADMIN_PASSWORD (mínimo de 12 caracteres) para criar o primeiro usuário");
             }
             service.cadastrar(email, senha);
         }

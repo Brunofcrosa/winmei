@@ -50,7 +50,7 @@ public class TratadorDeErros {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ProblemDetail> tratarValidacao(MethodArgumentNotValidException exception, HttpServletRequest request) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Dados inv�lidos");
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Dados inválidos");
         problema.setInstance(URI.create(request.getRequestURI()));
         Map<String, String> campos = new TreeMap<>();
         exception.getBindingResult().getFieldErrors().forEach(erro -> campos.putIfAbsent(erro.getField(), erro.getDefaultMessage()));
@@ -60,7 +60,7 @@ public class TratadorDeErros {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ProblemDetail> tratarCorpoInvalido(HttpServletRequest request) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Corpo da requisi��o inv�lido");
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Corpo da requisição inválido");
         problema.setInstance(URI.create(request.getRequestURI()));
         return ResponseEntity.badRequest().body(problema);
     }
@@ -68,7 +68,7 @@ public class TratadorDeErros {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ProblemDetail> tratarConflito(HttpServletRequest request) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "Opera��o viola uma restri��o dos dados");
+                "Operação viola uma restrição dos dados");
         problema.setInstance(URI.create(request.getRequestURI()));
         return ResponseEntity.status(HttpStatus.CONFLICT).body(problema);
     }
@@ -77,7 +77,7 @@ public class TratadorDeErros {
     public ResponseEntity<ProblemDetail> tratarParametroInvalido(MethodArgumentTypeMismatchException exception,
                                                                  HttpServletRequest request) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
-                "Par�metro inv�lido: " + exception.getName());
+                "Parâmetro inválido: " + exception.getName());
         problema.setInstance(URI.create(request.getRequestURI()));
         return ResponseEntity.badRequest().body(problema);
     }

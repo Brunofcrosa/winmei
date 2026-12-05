@@ -33,6 +33,12 @@ Para cadastrar, editar ou excluir, faça `POST /winmei/auth/login` com as creden
 
 A resposta traz um token válido por uma hora. No Swagger, use **Authorize** e cole o token. Fora dele, envie `Authorization: Bearer <token>`. A criação de outro administrador (`POST /winmei/usuarios`) também exige esse token.
 
+## Coleção do Postman
+
+Importe [`postman/Winmei.postman_collection.json`](postman/Winmei.postman_collection.json) no Postman. Nas variáveis da coleção, preencha `adminPassword` com a senha de `ADMIN_PASSWORD` do seu `.env`. Ajuste `baseUrl` se você mudou `API_PORT`.
+
+Execute a pasta **Fluxo completo** na ordem: ela faz login, cria os três recursos, consulta e apaga os dados de demonstração. As pastas **Consultas públicas** e **Operações avulsas** servem para testar endpoints individualmente. A coleção não inclui senhas reais.
+
 ## Rodar sem o Compose
 
 Com PostgreSQL disponível, configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Se usar apenas o banco criado pelo Compose, defina `DB_URL=jdbc:postgresql://localhost:5433/winmei`. Depois execute `./mvnw spring-boot:run` (no Windows, `./mvnw.cmd spring-boot:run`).

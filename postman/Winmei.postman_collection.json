@@ -1,0 +1,710 @@
+{
+  "info": {
+    "name": "Winmei API",
+    "_postman_id": "95331df0-4f31-4e99-acb1-d150f91b7ed5",
+    "description": "Execute a pasta Fluxo completo na ordem para criar, consultar e apagar dados de demonstração. Preencha adminPassword antes. As outras pastas são para chamadas avulsas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/winmei"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@winmei.local"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "funcionarioId",
+      "value": ""
+    },
+    {
+      "key": "funcionarioUuid",
+      "value": ""
+    },
+    {
+      "key": "funcionarioEmail",
+      "value": ""
+    },
+    {
+      "key": "projetoId",
+      "value": ""
+    },
+    {
+      "key": "projetoUuid",
+      "value": ""
+    },
+    {
+      "key": "noticiaId",
+      "value": ""
+    },
+    {
+      "key": "noticiaUuid",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Fluxo completo",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"senha\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar funcionário",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/funcionario",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Souza\",\n  \"cargo\": \"Desenvolvedora\",\n  \"email\": \"ana-{{$randomUUID}}@example.com\",\n  \"biografia\": \"Trabalha com APIs.\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('funcionarioId', data.id);",
+                  "  pm.collectionVariables.set('funcionarioUuid', data.uuid);",
+                  "  pm.collectionVariables.set('funcionarioEmail', data.email);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar projeto vinculado",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/projeto",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Portal de clientes\",\n  \"descricao\": \"API para acompanhar os projetos.\",\n  \"tecnologias\": \"Java, Spring Boot, PostgreSQL\",\n  \"funcionarioIds\": [\n    {{funcionarioId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('projetoId', data.id);",
+                  "  pm.collectionVariables.set('projetoUuid', data.uuid);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar notícia",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/noticia",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Novo projeto\",\n  \"resumo\": \"Um projeto foi criado.\",\n  \"conteudo\": \"A equipe publicou um novo projeto.\",\n  \"autor\": \"Equipe Winmei\",\n  \"dataPublicacao\": \"2026-12-05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('noticiaId', data.id);",
+                  "  pm.collectionVariables.set('noticiaUuid', data.uuid);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar funcionário",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/funcionario/{{funcionarioId}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Souza\",\n  \"cargo\": \"Desenvolvedora backend\",\n  \"email\": \"{{funcionarioEmail}}\",\n  \"biografia\": \"Trabalha com APIs.\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar projeto",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/projeto/{{projetoId}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Portal de clientes atualizado\",\n  \"descricao\": \"API para acompanhar os projetos.\",\n  \"tecnologias\": \"Java, Spring Boot, PostgreSQL\",\n  \"funcionarioIds\": [\n    {{funcionarioId}}\n  ],\n  \"destaque\": true,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publicar notícia",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/noticia/{{noticiaId}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Novo projeto publicado\",\n  \"resumo\": \"Um projeto foi criado.\",\n  \"conteudo\": \"A equipe publicou um novo projeto.\",\n  \"autor\": \"Equipe Winmei\",\n  \"dataPublicacao\": \"2026-12-05\",\n  \"publicada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar projeto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projeto/{{projetoId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar notícia",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/noticia/{{noticiaId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir notícia",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/noticia/{{noticiaId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir projeto",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/projeto/{{projetoId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir funcionário",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/funcionario/{{funcionarioId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Consultas públicas",
+      "item": [
+        {
+          "name": "Listar projeto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projeto",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar projeto por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projeto/{{projetoId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar projeto por UUID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projeto/uuid/{{projetoUuid}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Listar funcionario",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/funcionario",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar funcionario por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/funcionario/{{funcionarioId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar funcionario por UUID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/funcionario/uuid/{{funcionarioUuid}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Listar noticia",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/noticia",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar noticia por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/noticia/{{noticiaId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar noticia por UUID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/noticia/uuid/{{noticiaUuid}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Projetos do funcionário",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/funcionario/{{funcionarioId}}/projetos",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operações avulsas",
+      "description": "Use depois de criar os registros. As exclusões por UUID removem os mesmos registros do fluxo.",
+      "item": [
+        {
+          "name": "Atualizar funcionário por UUID",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/funcionario/uuid/{{funcionarioUuid}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Souza\",\n  \"cargo\": \"Desenvolvedora backend\",\n  \"email\": \"{{funcionarioEmail}}\",\n  \"biografia\": \"Trabalha com APIs.\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar projeto por UUID",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/projeto/uuid/{{projetoUuid}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Portal de clientes atualizado\",\n  \"descricao\": \"API para acompanhar os projetos.\",\n  \"tecnologias\": \"Java, Spring Boot, PostgreSQL\",\n  \"funcionarioIds\": [\n    {{funcionarioId}}\n  ],\n  \"destaque\": true,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar notícia por UUID",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/noticia/uuid/{{noticiaUuid}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Novo projeto publicado\",\n  \"resumo\": \"Um projeto foi criado.\",\n  \"conteudo\": \"A equipe publicou um novo projeto.\",\n  \"autor\": \"Equipe Winmei\",\n  \"dataPublicacao\": \"2026-12-05\",\n  \"publicada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir funcionário por UUID",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/funcionario/uuid/{{funcionarioUuid}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "Excluir projeto por UUID",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/projeto/uuid/{{projetoUuid}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "Excluir notícia por UUID",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/noticia/uuid/{{noticiaUuid}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "Cadastrar outro administrador",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/usuarios",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin-{{$randomUUID}}@example.com\",\n  \"senha\": \"senha-forte-de-exemplo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

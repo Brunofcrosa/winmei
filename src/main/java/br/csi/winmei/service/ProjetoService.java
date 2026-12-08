@@ -1,14 +1,14 @@
 package br.csi.winmei.service;
 
-import br.csi.winmei.model.projeto.Projeto;
+import br.csi.winmei.model.Projeto;
 import br.csi.winmei.dto.ProjetoDados;
 import br.csi.winmei.dto.ProjetoAtualizacaoDados;
 import br.csi.winmei.service.erro.DadosInvalidosException;
 import br.csi.winmei.service.erro.RecursoNaoEncontradoException;
-import br.csi.winmei.infra.Visibilidade;
-import br.csi.winmei.model.projeto.ProjetoRepository;
-import br.csi.winmei.model.funcionario.FuncionarioRepository;
-import br.csi.winmei.model.funcionario.Funcionario;
+import br.csi.winmei.infra.security.Visibilidade;
+import br.csi.winmei.repository.ProjetoRepository;
+import br.csi.winmei.repository.FuncionarioRepository;
+import br.csi.winmei.model.Funcionario;
 import br.csi.winmei.dto.ProjetoResumoResposta;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

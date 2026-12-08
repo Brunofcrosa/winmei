@@ -1,4 +1,4 @@
-package br.csi.winmei.model.noticia;
+package br.csi.winmei.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
@@ -6,9 +6,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,17 +18,17 @@ import lombok.Setter;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
-import java.time.LocalDate;
 import java.util.UUID;
+import java.util.List;
 
 @Entity
-@Table(name = "noticias")
+@Table(name = "funcionarios")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Notícia publicada no site da empresa")
-public class Noticia {
+@Schema(description = "Funcionário apresentado no portfólio da empresa")
+public class Funcionario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,35 +41,38 @@ public class Noticia {
     private UUID uuid;
 
     @NotBlank
-    @Size(max = 180)
-    @Column(nullable = false, length = 180)
-    @Schema(example = "Winmei lança novo projeto")
-    private String titulo;
-
-    @NotBlank
-    @Size(max = 300)
-    @Column(nullable = false, length = 300)
-    private String resumo;
-
-    @NotBlank
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String conteudo;
-
-    @NotBlank
     @Size(max = 120)
     @Column(nullable = false, length = 120)
-    @Schema(example = "Equipe Winmei")
-    private String autor;
+    @Schema(example = "Ana Souza")
+    private String nome;
+
+    @NotBlank
+    @Size(max = 100)
+    @Column(nullable = false, length = 100)
+    @Schema(example = "Desenvolvedora Back-end")
+    private String cargo;
+
+    @NotBlank
+    @Email
+    @Size(max = 150)
+    @Column(nullable = false, unique = true, length = 150)
+    @Schema(example = "ana@winmei.com.br")
+    private String email;
+
+    @Column(columnDefinition = "TEXT")
+    private String biografia;
 
     @Size(max = 500)
-    @Column(name = "imagem_url", length = 500)
-    private String imagemUrl;
+    @Column(name = "foto_url", length = 500)
+    private String fotoUrl;
 
-    @NotNull
-    @Column(name = "data_publicacao", nullable = false)
-    @Schema(example = "2026-08-31")
-    private LocalDate dataPublicacao;
+    @Size(max = 500)
+    @Column(name = "linkedin_url", length = 500)
+    private String linkedinUrl;
 
     @Column(nullable = false)
-    private boolean publicada;
+    private boolean ativo = true;
+
+    @ManyToMany(mappedBy = "funcionarios")
+    private List<br.csi.winmei.model.Projeto> projetos;
 }

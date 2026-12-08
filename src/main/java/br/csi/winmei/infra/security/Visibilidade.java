@@ -1,4 +1,4 @@
-package br.csi.winmei.infra;
+package br.csi.winmei.infra.security;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 

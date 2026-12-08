@@ -1,7 +1,7 @@
 package br.csi.winmei.service;
 
-import br.csi.winmei.model.usuario.Usuario;
-import br.csi.winmei.model.usuario.UsuarioRepository;
+import br.csi.winmei.model.Usuario;
+import br.csi.winmei.repository.UsuarioRepository;
 import br.csi.winmei.service.erro.ConflitoException;
 import br.csi.winmei.service.erro.CredenciaisInvalidasException;
 import org.springframework.security.authentication.AuthenticationManager;

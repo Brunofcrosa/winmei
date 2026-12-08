@@ -1,6 +1,6 @@
 package br.csi.winmei.infra.security;
 
-import br.csi.winmei.model.usuario.UsuarioRepository;
+import br.csi.winmei.repository.UsuarioRepository;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -1,6 +1,6 @@
 package br.csi.winmei.infra.security;
 
-import br.csi.winmei.model.usuario.Usuario;
+import br.csi.winmei.model.Usuario;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;

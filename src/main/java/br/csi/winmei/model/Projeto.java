@@ -1,4 +1,4 @@
-package br.csi.winmei.model.projeto;
+package br.csi.winmei.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
@@ -23,7 +23,7 @@ import org.hibernate.generator.EventType;
 import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
-import br.csi.winmei.model.funcionario.Funcionario;
+import br.csi.winmei.model.Funcionario;
 
 @Entity
 @Table(name = "projetos")

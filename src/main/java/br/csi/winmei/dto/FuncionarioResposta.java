@@ -1,6 +1,6 @@
 package br.csi.winmei.dto;
 
-import br.csi.winmei.model.funcionario.Funcionario;
+import br.csi.winmei.model.Funcionario;
 import java.util.UUID;
 
 public record FuncionarioResposta(Long id, UUID uuid, String nome, String cargo, String email,

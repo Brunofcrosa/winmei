@@ -1,6 +1,7 @@
-package br.csi.winmei.model.projeto;
+package br.csi.winmei.repository;
 
 import br.csi.winmei.dto.ProjetoResumoResposta;
+import br.csi.winmei.model.Projeto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
@@ -30,3 +31,4 @@ public interface ProjetoRepository extends JpaRepository<Projeto, Long> {
             """)
     List<ProjetoResumoResposta> findByFuncionarioId(@Param("funcionarioId") Long funcionarioId);
 }
+

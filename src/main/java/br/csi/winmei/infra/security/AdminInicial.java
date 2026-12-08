@@ -1,6 +1,6 @@
 package br.csi.winmei.infra.security;
 
-import br.csi.winmei.model.usuario.UsuarioRepository;
+import br.csi.winmei.repository.UsuarioRepository;
 import br.csi.winmei.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;

@@ -1,6 +1,6 @@
 package br.csi.winmei.dto;
 
-import br.csi.winmei.model.projeto.Projeto;
+import br.csi.winmei.model.Projeto;
 import java.util.UUID;
 import java.util.List;
 

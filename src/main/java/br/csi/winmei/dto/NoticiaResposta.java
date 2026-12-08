@@ -1,6 +1,6 @@
 package br.csi.winmei.dto;
 
-import br.csi.winmei.model.noticia.Noticia;
+import br.csi.winmei.model.Noticia;
 import java.time.LocalDate;
 import java.util.UUID;
 

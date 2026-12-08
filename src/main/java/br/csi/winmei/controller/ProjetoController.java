@@ -3,7 +3,7 @@ package br.csi.winmei.controller;
 import br.csi.winmei.dto.ProjetoDados;
 import br.csi.winmei.dto.ProjetoAtualizacaoDados;
 import br.csi.winmei.dto.ProjetoResposta;
-import br.csi.winmei.infra.Visibilidade;
+import br.csi.winmei.infra.security.Visibilidade;
 import br.csi.winmei.service.ProjetoService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;

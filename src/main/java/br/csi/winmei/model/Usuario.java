@@ -1,4 +1,4 @@
-package br.csi.winmei.model.usuario;
+package br.csi.winmei.model;
 
 import jakarta.persistence.*;
 

@@ -1,5 +1,6 @@
-package br.csi.winmei.model.noticia;
+package br.csi.winmei.repository;
 
+import br.csi.winmei.model.Noticia;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -9,3 +10,4 @@ public interface NoticiaRepository extends JpaRepository<Noticia, Long> {
     java.util.List<Noticia> findByPublicadaTrue();
     Optional<Noticia> findByUuid(UUID uuid);
 }
+

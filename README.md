@@ -2,6 +2,10 @@
 
 API REST para o portfólio da Winmei. Ela reúne projetos, funcionários e notícias, com a possibilidade de vincular vários funcionários a um projeto. O projeto não tem frontend; os endpoints podem ser testados pelo Swagger ou pelo Postman.
 
+## Vídeo
+
+[Link para o vídeo](https://www.youtube.com/watch?v=RZWwgvRy-Tc)
+
 ## Rodando com Docker
 
 Copie o arquivo de exemplo e preencha as variáveis no `.env`:
